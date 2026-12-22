@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MK DATA HUB</title>
+<style>
+body{font-family:Arial;background:#f4f6fb;margin:0;padding:20px}
+h1{text-align:center;color:#0a2a6b;margin-bottom:5px}
+.sub{text-align:center;color:#555}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.card{background:white;padding:18px;border-radius:15px;text-align:center;box-shadow:0 2px 8px #ddd;cursor:pointer}
+.card:active{border:3px solid #ffcc00}
+.price{color:#0a2a6b;font-weight:bold;font-size:20px}
+input{width:100%;padding:15px;font-size:18px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}
+button{width:100%;padding:16px;background:#ffcc00;border:none;border-radius:12px;font-size:20px;font-weight:bold;margin-top:15px}
+#selected{text-align:center;font-weight:bold;margin:15px}
+</style>
+</head>
+<body>
+<h1>MK DATA HUB</h1>
+<p class="sub">⚡ Fast Data, No Delay!<br>MTN • Telecel • AT</p>
+
+<div class="grid">
+<div class="card" onclick="pick('MTN 1GB',5.10)">MTN<br><b>1GB</b><div class="price">GH₵5.10</div></div>
+<div class="card" onclick="pick('MTN 2GB',10.20)">MTN<br><b>2GB</b><div class="price">GH₵10.20</div></div>
+<div class="card" onclick="pick('MTN 5GB',25.50)">MTN<br><b>5GB</b><div class="price">GH₵25.50</div></div>
+<div class="card" onclick="pick('MTN 10GB',51)">MTN<br><b>10GB</b><div class="price">GH₵51.00</div></div>
+<div class="card" onclick="pick('Telecel 1GB',5)">Telecel<br><b>1GB</b><div class="price">GH₵5.00</div></div>
+<div class="card" onclick="pick('AT 1GB',5)">AT<br><b>1GB</b><div class="price">GH₵5.00</div></div>
+</div>
+
+<p id="selected">Select a bundle</p>
+<input id="phone" type="tel" placeholder="Enter phone number">
+<button onclick="buy()">Buy Now</button>
+
+<script>
+let bundle='',amount=0;
+function pick(b,a){
+  bundle=b; amount=a;
+  document.getElementById('selected').innerText=b+' - GH₵'+a.toFixed(2);
+}
+function buy(){
+  let phone=document.getElementById('phone').value;
+  if(!bundle||!phone){alert('Select bundle and enter phone number');return;}
+  let msg='Hello MK DATA HUB, I want '+bundle+' GH₵'+amount+' for '+phone;
+  window.open('https://wa.me/233534491486?text='+encodeURIComponent(msg));
+}
+</script>
+</body>
+</html>
